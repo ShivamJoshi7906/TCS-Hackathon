@@ -1,1 +1,1 @@
-# Routes package
+# Package initializer for backend routes

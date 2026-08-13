@@ -19,7 +19,11 @@ def generate():
     card_count = int(data.get("card_count", 10))
     topic_hint = data.get("topic_hint", "General")
     
-    result = OllamaService.generate_flashcards(text=text, card_count=card_count, topic_hint=topic_hint)
+    if not text or len(text.strip()) == 0:
+        result = OllamaService.generate_flashcards("", card_count, topic_hint)
+        return jsonify(result)
+        
+    result = OllamaService.generate_flashcards(text, card_count, topic_hint)
     return jsonify(result)
 
 @generate_bp.route("/api/ollama/status", methods=["GET"])

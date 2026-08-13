@@ -1,1 +1,1 @@
-# Backend services package
+# Package initializer for backend services

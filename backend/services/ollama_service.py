@@ -1,6 +1,7 @@
 import json
 import re
 import requests
+import socket
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 DEFAULT_MODEL = "llama-3.2-3b-it"
@@ -88,8 +89,6 @@ FALLBACK_FLASHCARDS = [
         "explanation": "Serves as the interface between user processes and privileged OS hardware routines."
     }
 ]
-
-import socket
 
 class OllamaService:
     @staticmethod
@@ -231,7 +230,6 @@ class OllamaService:
             return None
         cleaned = re.sub(r'```(?:json)?\s*', '', raw_text)
         cleaned = re.sub(r'```', '', cleaned).strip()
-        
         start = cleaned.find('[')
         end = cleaned.rfind(']')
         if start != -1 and end != -1:

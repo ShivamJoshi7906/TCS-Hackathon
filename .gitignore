@@ -1,9 +1,53 @@
+# Byte-compiled / optimized files
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
 .env
 .venv/
-env/
-venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Database & Uploads
+database.db
+instance/
+uploads/*
+!uploads/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 *.log
+
+# Output reports generated during testing
+*.pdf
+!samples/*.pdf

@@ -1,14 +1,28 @@
-from flask import Flask, jsonify
+from flask import Flask, send_from_directory, jsonify
 from flask_cors import CORS
+from backend.database import init_db
 from backend.routes.generate import generate_bp
+from backend.routes.upload import upload_bp
+from backend.routes.study import study_bp
+from backend.routes.report import report_bp
+import os
 
-app = Flask(__name__)
-CORS(app)  # Enable Cross-Origin Resource Sharing for frontend integration
+app = Flask(__name__, static_folder="static")
+CORS(app)
 
-# Register Member 1 Generate Blueprint
+# Initialize SQLite Database
+init_db()
+
+# Register blueprints from all members
 app.register_blueprint(generate_bp)
+app.register_blueprint(upload_bp)
+app.register_blueprint(study_bp)
+app.register_blueprint(report_bp)
 
-@app.route("/", methods=["GET"])
+@app.route("/")
+def index():
+    return send_from_directory("static", "index.html")
+
 @app.route("/api/health", methods=["GET"])
 def health_check():
     return jsonify({
@@ -19,5 +33,8 @@ def health_check():
     })
 
 if __name__ == "__main__":
-    print("Starting TCS Flashcard Creator API Server on http://localhost:5000...")
+    print("==================================================")
+    print("  TCS USE CASE 32 - AI FLASHCARD CREATOR SERVER")
+    print("  Running on: http://localhost:5000")
+    print("==================================================")
     app.run(host="0.0.0.0", port=5000, debug=True)
