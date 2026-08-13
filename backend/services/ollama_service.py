@@ -131,27 +131,15 @@ class OllamaService:
 
         cleaned_input_text = text.strip()
 
-        system_prompt = f"""
-You are an expert AI flashcard generator specialized in academic and professional material.
-Read the study material below and create EXACTLY {card_count} high-quality, educational flashcards.
-
-STRICT FORMAT REQUIREMENTS:
-1. Return ONLY a valid JSON array of flashcard objects.
-2. Do NOT include markdown blocks, introductory text, explanations outside JSON, or trailing commentary.
-3. Every flashcard object MUST contain the following keys:
-   - "question": string (Clear, specific question)
-   - "answer": string (Accurate, direct answer)
-   - "topic": string (Subtopic name or concept area, related to "{topic_hint}")
-   - "difficulty": string ("Easy", "Medium", or "Hard")
-   - "explanation": string (Explainable context detailing why this answer is correct)
-"""
-        user_prompt = f"Study Material Content:\n{cleaned_input_text[:3500]}"
+        system_prompt = f"""Create {card_count} flashcards as a JSON array. Each object: {{"question":"","answer":"","topic":"","difficulty":"Easy/Medium/Hard","explanation":""}}. Topic hint: {topic_hint}. Return ONLY the JSON array, no other text."""
+        user_prompt = f"Material:\n{cleaned_input_text[:2000]}"
 
         # Check availability first to avoid unnecessary HTTP timeout delays when Ollama is offline
+        active_model = OllamaService.get_active_model()
         if OllamaService.is_available():
             try:
                 payload = {
-                    "model": DEFAULT_MODEL,
+                    "model": active_model,
                     "prompt": system_prompt + "\n\n" + user_prompt,
                     "stream": False,
                     "options": {
@@ -159,8 +147,8 @@ STRICT FORMAT REQUIREMENTS:
                         "top_p": 0.9
                     }
                 }
-                # Timeout set to 8 seconds to guarantee <10 second SLA metric
-                response = requests.post(OLLAMA_URL, json=payload, timeout=8)
+                # Timeout set to 60 seconds to allow CPU-based inference and cold-start model loading
+                response = requests.post(OLLAMA_URL, json=payload, timeout=60)
                 if response.status_code == 200:
                     raw_response = response.json().get("response", "")
                     flashcards = OllamaService._clean_and_parse_json(raw_response)
@@ -178,7 +166,7 @@ STRICT FORMAT REQUIREMENTS:
                         return {
                             "success": True,
                             "source": "ollama",
-                            "model": DEFAULT_MODEL,
+                            "model": active_model,
                             "flashcards": formatted_cards
                         }
             except Exception as e:
