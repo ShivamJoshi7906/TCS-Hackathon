@@ -1,5 +1,5 @@
-from flask import Blueprint, request, jsonify
-from backend.services.doc_processor import DocumentProcessor
+from flask import Blueprint, request, jsonify  # type: ignore
+from backend.services.doc_processor import DocumentProcessor  # type: ignore
 
 upload_bp = Blueprint("upload", __name__)
 

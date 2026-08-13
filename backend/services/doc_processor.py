@@ -32,7 +32,7 @@ class DocumentProcessor:
     def _extract_pdf(file_storage) -> str:
         text = ""
         try:
-            import PyPDF2
+            import PyPDF2  # type: ignore
             reader = PyPDF2.PdfReader(file_storage)
             for page in reader.pages:
                 t = page.extract_text()
@@ -51,8 +51,8 @@ class DocumentProcessor:
     @staticmethod
     def _extract_image_ocr(file_storage) -> str:
         try:
-            import pytesseract
-            from PIL import Image
+            import pytesseract  # type: ignore
+            from PIL import Image  # type: ignore
             img = Image.open(file_storage)
             return pytesseract.image_to_string(img)
         except Exception as e:
