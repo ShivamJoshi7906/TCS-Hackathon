@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Flashcard Creator - TCS Use Case 32</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="navbar">
+      <div class="logo">
+        <span class="sparkle">⚡</span> AI Flashcard Creator
+        <span class="tag">TCS Use Case 32</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="btn-load-sample">⚡ Load Sample OS Data</button>
+        <button class="btn btn-primary" id="btn-open-upload">+ Upload Material</button>
+      </div>
+    </header>
+
+    <!-- Hero Stats Dashboard -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-title">Total Cards</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-title">Cards Studied</div>
+        <div class="stat-value" id="stat-studied">0</div>
+      </div>
+      <div class="stat-card highlight-cyan">
+        <div class="stat-title">Accuracy Rate</div>
+        <div class="stat-value" id="stat-accuracy">0%</div>
+      </div>
+      <div class="stat-card highlight-purple">
+        <div class="stat-title">Weak Topic</div>
+        <div class="stat-value text-sm" id="stat-weak-topic">None</div>
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="main-content">
+      <!-- Left Column: Flashcard Study Engine -->
+      <section class="card-section">
+        <div class="search-bar-container">
+          <input type="text" id="search-input" placeholder="🔍 Search flashcards by question or topic..." class="search-input">
+        </div>
+
+        <div class="flashcard-wrapper" id="flashcard-container">
+          <div class="flashcard" id="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="card-meta">
+                  <span class="badge" id="card-topic">Operating Systems</span>
+                  <span class="badge difficulty" id="card-difficulty">Medium</span>
+                </div>
+                <h3 class="card-question" id="card-question">Upload study material or click 'Load Sample OS Data' to generate flashcards!</h3>
+                <p class="hint">Click to reveal answer (or press Space)</p>
+              </div>
+              <div class="flashcard-back">
+                <h4>Answer:</h4>
+                <p class="card-answer" id="card-answer">Select or upload study content to begin.</p>
+                <div class="explanation-box" id="card-explanation">
+                  <strong>Explanation:</strong> Details will appear here.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-controls">
+          <button class="btn btn-danger" id="btn-incorrect">✗ Needs Review (←)</button>
+          <button class="btn btn-success" id="btn-correct">✓ Got It Right (→)</button>
+        </div>
+      </section>
+
+      <!-- Right Column: AI Recommendations & Report -->
+      <section class="analytics-sidebar">
+        <div class="panel">
+          <h3>🧠 Explainable AI Recommendation</h3>
+          <div id="recommendation-box" class="recommendation-box">
+            <p id="rec-reason">Study progress will trigger AI recommendations.</p>
+            <p class="action-text" id="rec-action"></p>
+            <button class="btn btn-purple btn-block mt-2" id="btn-practice-weak">Practice Weak Topic Cards</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📊 Topic Performance</h3>
+          <div id="topic-breakdown" class="topic-list">
+            <p class="text-muted">No study attempts recorded yet.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📥 Learning Report</h3>
+          <a href="/api/report/view" target="_blank" class="btn btn-secondary btn-block text-center">🖨️ View / Download PDF Report</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="upload-modal">
+      <div class="modal-content">
+        <h3>Upload Educational Material</h3>
+        <p>Supports PDF, TXT, and PNG/JPG OCR images.</p>
+        <div class="drop-zone" id="drop-zone">
+          <p>Drag & Drop file here or <span class="browse-text">Browse</span></p>
+          <input type="file" id="file-input" accept=".pdf,.txt,.png,.jpg,.jpeg" hidden>
+        </div>
+        <div class="progress-bar-container" id="progress-container" style="display:none;">
+          <div class="progress-status" id="progress-status">Extracting content...</div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="btn-close-modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
