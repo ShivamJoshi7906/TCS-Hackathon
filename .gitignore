@@ -1,6 +1,8 @@
 # Byte-compiled / optimized files
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
 *$py.class
 
 # C extensions
@@ -27,6 +29,8 @@ wheels/
 # Virtual Environment
 venv/
 env/
+.env
+.venv/
 ENV/
 env.bak/
 venv.bak/
@@ -42,6 +46,7 @@ uploads/*
 .idea/
 .DS_Store
 Thumbs.db
+*.log
 
 # Output reports generated during testing
 *.pdf
