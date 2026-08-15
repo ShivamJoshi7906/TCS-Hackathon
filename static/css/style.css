@@ -71,6 +71,14 @@ body {
   backdrop-filter: blur(8px);
 }
 
+.stat-card.highlight-cyan .stat-value {
+  color: var(--accent-cyan);
+}
+
+.stat-card.highlight-purple .stat-value {
+  color: var(--accent-purple);
+}
+
 .stat-title {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -143,6 +151,7 @@ body {
 }
 
 .badge {
+  display: inline-block;
   font-size: 0.8rem;
   background: rgba(99, 102, 241, 0.2);
   color: var(--primary-glow);
@@ -159,7 +168,6 @@ body {
   font-size: 1.3rem;
   font-weight: 600;
   line-height: 1.5;
-
   display: flex;
   align-items: center;
   flex-grow: 1;
@@ -168,7 +176,6 @@ body {
 .card-answer {
   font-size: 1.1rem;
   line-height: 1.6;
-
 }
 
 .hint {
@@ -198,10 +205,15 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.btn:hover { opacity: 0.9; transform: translateY(-2px); }
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
 
 .btn-primary { background: var(--primary-glow); color: #fff; }
 .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
@@ -227,9 +239,13 @@ body {
   border-radius: 16px;
   padding: 20px;
   margin-bottom: 20px;
+  backdrop-filter: blur(12px);
 }
 
-.panel h3 { margin-top: 0; font-size: 1.1rem; }
+.panel h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
 
 .recommendation-box {
   background: rgba(139, 92, 246, 0.1);
@@ -242,6 +258,15 @@ body {
 .action-text {
   font-weight: 600;
   color: var(--accent-cyan);
+  margin-bottom: 12px;
+}
+
+.topic-list {
+  font-size: 0.9rem;
+}
+
+.text-muted {
+  color: var(--text-muted);
 }
 
 .modal-overlay {
@@ -260,6 +285,7 @@ body {
   border-radius: 20px;
   width: 450px;
   border: 1px solid var(--border-color);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
 }
 
 .drop-zone {
@@ -270,11 +296,44 @@ body {
   cursor: pointer;
   background: rgba(99, 102, 241, 0.05);
   margin: 20px 0;
+  transition: border-color 0.2s;
 }
 
-.browse-text { color: var(--primary-glow); font-weight: 600; }
+.drop-zone:hover {
+  border-color: var(--accent-cyan);
+}
 
-.progress-bar-container { margin-top: 15px; }
-.progress-status { font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 6px; }
-.progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
-.progress-fill { height: 100%; width: 0%; background: var(--primary-glow); transition: width 0.4s ease; }
+.browse-text {
+  color: var(--primary-glow);
+  font-weight: 600;
+}
+
+.progress-bar-container {
+  margin-top: 15px;
+}
+
+.progress-status {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-glow);
+  transition: width 0.4s ease;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
