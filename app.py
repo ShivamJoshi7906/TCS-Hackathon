@@ -28,7 +28,6 @@ def health_check():
     return jsonify({
         "status": "healthy",
         "service": "TCS Flashcard Creator AI Backend",
-        "member": "Member 1 - Ollama SLM Integration",
         "version": "1.0.0"
     })
 
