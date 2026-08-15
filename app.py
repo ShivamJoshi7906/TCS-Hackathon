@@ -1,5 +1,5 @@
-from flask import Flask, send_from_directory, jsonify
-from flask_cors import CORS
+from flask import Flask, send_from_directory, jsonify  # type: ignore # pyrefly: ignore
+from flask_cors import CORS  # type: ignore # pyrefly: ignore
 from backend.database import init_db
 from backend.routes.generate import generate_bp
 from backend.routes.upload import upload_bp
